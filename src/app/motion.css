@@ -1,0 +1,102 @@
+/* One motion language. Pages and controls remain usable without animation support. */
+.route-transition { opacity: 1; transform: none; }
+html[data-route-motion] { scroll-behavior: auto !important; }
+
+/* Cross-fades use browser snapshots, never a second DOM tree or hidden content.
+   Persistent chrome stays still. The root snapshot only moves by a few pixels. */
+html[data-route-motion] .sage-header { view-transition-name: studio-header; }
+html[data-route-motion] .assistant-launch { view-transition-name: studio-assistant; }
+html[data-route-motion] .navigation-progress { view-transition-name: studio-progress; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: var(--sd-duration-enter); animation-timing-function: var(--sd-ease); }
+::view-transition-old(root) { animation: studio-page-out 180ms var(--sd-ease-exit) both; }
+::view-transition-new(root) { animation: studio-page-in var(--sd-duration-enter) var(--sd-ease) both; }
+::view-transition-group(studio-header),
+::view-transition-group(studio-assistant),
+::view-transition-group(studio-progress) { animation: none; }
+::view-transition-old(studio-header), ::view-transition-old(studio-assistant), ::view-transition-old(studio-progress) { animation: none; opacity: 0; }
+::view-transition-new(studio-header), ::view-transition-new(studio-assistant), ::view-transition-new(studio-progress) { animation: none; }
+@keyframes studio-page-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes studio-page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+html[data-route-motion="history"]::view-transition-old(root) { animation-name: studio-history-out; }
+html[data-route-motion="history"]::view-transition-new(root) { animation-name: studio-history-in; }
+@keyframes studio-history-out { to { opacity: 0; } }
+@keyframes studio-history-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Direct URLs, unsupported browsers, and cold routes have an immediate,
+   non-blocking entrance. Never transform the page wrapper (scroll restoration). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-route-motion]) .route-transition :is(.route-opening, .article-header, .legal-opening, .site-directory > header, .project-hero, .page-intro) h1 {
+    animation: studio-title-in var(--sd-duration-enter) var(--sd-ease) both;
+  }
+  html:not([data-route-motion]) .route-transition :is(.opening-description, .opening-actions, .legal-summary, .portfolio-contact-sheet, .service-blueprint) {
+    animation: studio-copy-in 560ms var(--sd-ease) both;
+  }
+  .service-blueprint li { animation: studio-line-in 520ms var(--sd-ease) backwards; }
+  .service-blueprint li:nth-child(2) { animation-delay: 50ms; }
+  .service-blueprint li:nth-child(3) { animation-delay: 100ms; }
+  .service-blueprint li:nth-child(4) { animation-delay: 150ms; }
+  .sage-header .mega-menu { animation: none; } /* Framer Motion owns this surface. */
+  .mega-menu :is(.mega-menu-heading, .mega-menu-category, .work-menu-directory, .work-menu-projects > a) {
+    animation: studio-menu-content 360ms var(--sd-ease) backwards;
+  }
+  .mega-menu-category:nth-child(2), .work-menu-projects > a:nth-child(2) { animation-delay: 45ms; }
+  .mega-menu-category:nth-child(3), .work-menu-projects > a:nth-child(3) { animation-delay: 90ms; }
+  .sage-mobile-panel { transition: opacity 260ms var(--sd-ease), transform 360ms var(--sd-ease), visibility 360ms; }
+  .sage-mobile-panel.is-open .sage-mobile-items > div { animation: studio-menu-content 400ms var(--sd-ease) backwards; }
+  .sage-mobile-panel.is-open .sage-mobile-items > div:nth-child(2) { animation-delay: 30ms; }
+  .sage-mobile-panel.is-open .sage-mobile-items > div:nth-child(3) { animation-delay: 60ms; }
+  .sage-mobile-panel.is-open .sage-mobile-items > div:nth-child(n+4) { animation-delay: 90ms; }
+  :is(.project-dialog, .video-dialog)[open] { animation: studio-dialog-in 280ms var(--sd-ease); }
+  :is(.project-dialog, .video-dialog)[open]::backdrop { animation: studio-backdrop-in 220ms ease-out; }
+}
+@keyframes studio-title-in { from { opacity: .82; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes studio-copy-in { from { opacity: .65; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes studio-line-in { from { opacity: .55; translate: 8px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes studio-menu-content { from { opacity: .65; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
+@keyframes studio-dialog-in { from { opacity: .5; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes studio-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Blur is confined to a short desktop title entrance, never a full-page filter. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @keyframes studio-title-in { from { opacity: .82; translate: 0 12px; filter: blur(1.5px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+}
+
+/* Lightweight scroll-linked depth; static fallback and no scroll handler/RAF loop. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-screen { view-timeline-name: --project-depth; view-timeline-axis: block; }
+    .project-screen .project-shot {
+      scale: 1.04;
+      animation: studio-project-depth linear both;
+      animation-timeline: --project-depth;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes studio-project-depth { from { translate: 0 -6px; } to { translate: 0 6px; } }
+
+.glass-site :is(.button, .premium-button, .round-control, .showcase-button) {
+  transition: background-color var(--sd-duration-medium) var(--sd-ease), border-color var(--sd-duration-medium) var(--sd-ease), color var(--sd-duration-fast), transform var(--sd-duration-medium) var(--sd-ease), box-shadow var(--sd-duration-medium) var(--sd-ease);
+}
+.glass-site :is(.button, .premium-button, .round-control) svg { transition: translate var(--sd-duration-medium) var(--sd-ease); }
+.service-work a, .portfolio-contact-sheet > a, .article-card, .project-preview { transition: border-color 280ms var(--sd-ease), background-color 280ms var(--sd-ease), box-shadow 280ms var(--sd-ease); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-site :is(.button, .premium-button):hover { transform: translateY(-2px); }
+  .glass-site :is(.button, .premium-button):hover svg { translate: 2px -1px; }
+  .glass-site .round-control:hover { transform: translateY(-2px); }
+  .service-work a:hover, .portfolio-contact-sheet > a:hover, .project-preview:hover { border-color: rgb(255 255 255 / .25); box-shadow: 0 12px 28px rgb(0 0 0 / .12); }
+}
+.glass-site :is(.button, .premium-button, .round-control):active { transform: scale(.98); transition-duration: 120ms; }
+.glass-site :is(.button, .premium-button, .round-control):focus-visible { outline: 2px solid var(--sd-platinum); outline-offset: 4px; }
+.navigation-progress { transition: opacity var(--sd-duration-fast); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .route-transition *, .sage-header *, .sage-mobile-panel * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .glass-site :is(.button, .premium-button, .round-control):is(:hover, :active), .project-screen .project-shot { transform: none !important; translate: none !important; scale: none !important; }
+  .glass-site :is(.button, .premium-button, .round-control) svg { translate: none !important; }
+}
+@media print {
+  .route-transition, .route-transition * { opacity: 1 !important; transform: none !important; translate: none !important; animation: none !important; }
+}

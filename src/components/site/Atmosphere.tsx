@@ -6,7 +6,7 @@ export default function Atmosphere({ variant = 'hero' }: { variant?: 'hero' | 'w
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || !('IntersectionObserver' in window)) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     const update = () => { node.dataset.running = String(visible && !document.hidden && !preference.matches); };

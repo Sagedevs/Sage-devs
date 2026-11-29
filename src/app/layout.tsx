@@ -14,6 +14,7 @@ import './tokens.css';
 import './premium.css';
 import './routes.css';
 import './support.css';
+import './motion.css';
 import GooeyNavWithHeader from '@/blocks/Components/GooeyNav/GooeyNav';
 import Image from 'next/image';
 import Footer from '@/components/Footer';
@@ -90,5 +91,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#101114' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}><body className="glass-site"><a className="skip-link" href="#main-content">Skip to content</a><GooeyNavWithHeader items={items}><Image className="official-wordmark" src={brand.logo} alt="Sage Devs" width={900} height={257} priority /></GooeyNavWithHeader><main id="main-content" tabIndex={-1}>{children}</main><Footer /><Assistant /><Analytics /><ConversionEvents/><NavigationProgress/><JsonLd data={organizationSchema}/></body></html>;
+  return <html lang="en" data-scroll-behavior="smooth" className={`${displayFont.variable} ${bodyFont.variable}`}><body className="glass-site"><a className="skip-link" href="#main-content">Skip to content</a><GooeyNavWithHeader items={items}><Image className="official-wordmark" src={brand.logo} alt="Sage Devs" width={900} height={257} priority /></GooeyNavWithHeader><main id="main-content" tabIndex={-1}>{children}</main><Footer /><Assistant /><Analytics /><ConversionEvents/><NavigationProgress/><JsonLd data={organizationSchema}/></body></html>;
 }

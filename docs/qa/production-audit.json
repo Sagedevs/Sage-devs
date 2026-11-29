@@ -4,33 +4,7 @@
   "booking_links": 110,
   "external_links": 74,
   "issues": [],
-  "editorial_warnings": [
-    [
-      "/blog",
-      "short-description",
-      80
-    ],
-    [
-      "/careers",
-      "short-description",
-      79
-    ],
-    [
-      "/privacy",
-      "short-description",
-      78
-    ],
-    [
-      "/blog/ai-business-ideas",
-      "short-description",
-      99
-    ],
-    [
-      "/blog/progressive-web-apps-guide",
-      "short-description",
-      98
-    ]
-  ],
+  "editorial_warnings": [],
   "routes": [
     "/",
     "/about",

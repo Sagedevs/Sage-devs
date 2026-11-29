@@ -894,8 +894,8 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
           key={megaMenuOpen}
           initial={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: reduceMotion ? 0 : -5, transition: { duration: .12 } }}
-          transition={{ duration: reduceMotion ? 0 : .24, ease: [.22, 1, .36, 1] }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : -5, transition: { duration: reduceMotion ? 0 : .16 } }}
+          transition={{ duration: reduceMotion ? 0 : .32, ease: [.22, 1, .36, 1] }}
           ref={megaMenuRef}
           className={`mega-menu ${megaMenuOpen ? 'open' : ''} hidden lg:block`}
           id={`sage-menu-${items.findIndex(item => item.label === megaMenuOpen)}`}
