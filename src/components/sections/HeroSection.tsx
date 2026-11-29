@@ -11,12 +11,14 @@ import { brand } from '@/lib/brand';
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-reveal', { y: 22, opacity: 0, duration: .85, stagger: .12, ease: 'power3.out' });
-      gsap.from('.identity-object', { rotate: -6, y: 30, opacity: 0, duration: 1.3, ease: 'power3.out', delay: .2 });
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      // The heading is never faded out: keep the first paint/LCP readable.
+      gsap.from('h1.hero-reveal', { y: 14, duration: .6, ease: 'power3.out' });
+      gsap.from('.hero-reveal:not(h1)', { y: 16, opacity: .6, duration: .65, stagger: .055, ease: 'power3.out' });
+      gsap.from('.identity-object', { rotate: -3, y: 20, opacity: .6, duration: .8, ease: 'power3.out' });
     }, sectionRef);
-    return () => ctx.revert();
+    return () => media.revert();
   }, []);
   return <section ref={sectionRef} className="premium-hero" aria-labelledby="hero-title">
     <Atmosphere/>
