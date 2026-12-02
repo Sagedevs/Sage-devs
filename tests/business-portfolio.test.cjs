@@ -24,9 +24,10 @@ test('overnight hours cover six evening shifts, including Saturday into Sunday',
 });
 test('homepage selection has the approved order without removing the other case studies',()=>{
   assert.deepEqual(Array.from(featuredCaseIds,id=>caseStudies.find(study=>study.id===id).title),['KhanJee Canada','14islands Creative Agency','Kelvin Melgar Photography']);
-  assert.equal(caseStudies.length,11);
-  assert.equal(new Set(caseStudies.map(caseStudySlug)).size,11);
-  assert.ok(caseStudies.some(item=>item.id===3));
+  assert.equal(caseStudies.length,10);
+  assert.equal(new Set(caseStudies.map(caseStudySlug)).size,10);
+  assert.ok(!caseStudies.some(item=>item.id===3));
+  assert.ok(caseStudies.some(item=>item.id===11));
   assert.ok(caseStudies.some(item=>item.id===9));
 });
 test('new projects have real local images, case-study routes and portfolio discovery entries',()=>{
@@ -58,6 +59,7 @@ test('new client projects sit together in the middle and removed project is abse
   assert.equal(position,Math.floor((projects.length-2)/2));
   assert.equal(projects[position+1].url,'elitecreationspk.com');
   assert.ok(!projects.some(project=>project.url==='barrelmarketing.com'));
+  assert.ok(!Object.values(portfolio).flat().some(project=>project.url==='klmnko.de'));
   assert.ok(!caseStudies.some(project=>project.id===7));
 });
 

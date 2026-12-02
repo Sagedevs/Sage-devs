@@ -18,7 +18,7 @@ interface CaseStudy {
   solution: string;
   results: string[];
   technologies: string[];
-  duration: string;
+  duration?: string;
   scope: string;
 }
 
@@ -70,28 +70,14 @@ const caseStudies: CaseStudy[] = [
     scope: "Complete personal brand development and portfolio"
   },
   {
-    id: 3,
-    title: "KLMNKO Digital Agency",
-    subtitle: "High-End Web Design & Digital Marketing Platform",
-    category: "German Digital Agency",
-    image: "/proj/klmnko.webp",
-    link: "https://klmnko.de",
-    outcome: "340% increase in qualified German-speaking inquiries",
-    challenge: "Communicating complex integrated services (web design, brand strategy, e-commerce, SEO, performance marketing) clearly in German market, demonstrating 'synergetisches Marketing' approach combining organic and paid strategies, and establishing premium positioning while maintaining transparency.",
-    solution: "Developed comprehensive platform with clear service architecture, educational content on synergetic marketing methodology, transparent fixed pricing model (50% upfront), detailed FAQ, 'Alles aus einer Hand' value proposition, GDPR-compliant tracking, and maintenance program presentation.",
-    results: [
-      "Qualified German-speaking inquiries increased 340% in first 6 months",
-      "Built €420,000 new business pipeline with focus on premium projects",
-      "78% of website visitors actively engaged with service explanation content and educational materials",
-      "Premium project requests (€15K+ budgets) grew by 45% as positioning attracted quality-focused clients",
-      "Maintained exceptional 4.8/5 client satisfaction rating across all service lines",
-      "Achieved 89% client retention rate through comprehensive maintenance packages",
-      "Established as top Trier-region digital agency with 'synergetisches Marketing' becoming key differentiator",
-      "Average client lifetime value increased significantly through integrated service approach"
-    ],
-    technologies: ["German-optimized CMS", "GDPR Analytics", "Advanced Forms", "German Typography", "Performance Optimization"],
-    duration: "6-7 weeks",
-    scope: "Complete agency website with German market optimization"
+    id: 11, title: 'Lingua Nova Institute',
+    subtitle: 'Online language learning, with a clear path from discovery to enrollment.',
+    category: 'Education & language learning', image: '/proj/lingua-nova-cover.webp',
+    link: 'https://linguanovainstitute.com/', outcome: '', results: [],
+    challenge: 'Help prospective students explore English, German, Japanese and Chinese programs and understand the available course levels before getting in touch.',
+    solution: 'The website brings program information, instructor introductions, student stories and pricing together, with direct enrollment and WhatsApp contact options. A blog adds language-learning resources alongside the course directory.',
+    technologies: ['WordPress', 'Elementor'],
+    scope: 'Language institute website · Program discovery · Enrollment inquiries',
   },
   {
     id: 4,

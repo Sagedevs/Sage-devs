@@ -352,7 +352,7 @@ const megaMenuContent: MegaMenuContentMap = {
 const navigationLabel = (label: string) => ({ 'Case Studies': 'Work', 'Pricing & Plans': 'Pricing', 'About Us': 'Studio' }[label] ?? label);
 megaMenuContent.Services.categories = megaMenuContent.Services.categories?.filter(category => category.title !== 'Web Development Resources');
 megaMenuContent.Services.title = 'Design. Develop. Go further.';
-megaMenuContent.Services.showcase = { title: 'KLMNKO', subtitle: 'A considered digital experience.', description: 'Explore the design and development behind this project.', image: '/proj/klmnko.webp', href: '/case-studies#case-3' };
+megaMenuContent.Services.showcase = { title: 'Lingua Nova Institute', subtitle: 'Language learning, clearly connected.', description: 'Explore a WordPress experience for course discovery and enrollment inquiries.', image: '/proj/lingua-nova-cover.webp', href: '/case-studies/lingua-nova-institute' };
 megaMenuContent['Case Studies'].title = 'Different businesses. Shared craft.';
 megaMenuContent['Case Studies'].categories = [
  {title:'Selected work',items:featuredCaseIds.map(id=>{const study=caseStudies.find(item=>item.id===id)!;return {label:study.title,href:`/case-studies/${caseStudySlug(study)}`,description:study.category,image:study.image};})},

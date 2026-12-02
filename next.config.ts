@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      { source: '/case-studies/klmnko-digital-agency', destination: '/case-studies/lingua-nova-institute', permanent: true },
       { source: '/services/website-development', destination: '/services/web-development', permanent: true },
       { source: '/:path*', has: [{ type: 'host', value: 'www.sagedevs.tech' }], destination: 'https://sagedevs.tech/:path*', permanent: true },
       { source: '/icons/icon-192x192.png', destination: '/brand/icon-192.png', permanent: true },
