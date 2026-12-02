@@ -30,7 +30,7 @@ export const servicePages: ServicePage[] = [
       { question: 'Should I choose a custom application or WordPress?', answer: 'WordPress is often appropriate for content-led websites. A custom application makes sense when your permissions, data model or workflows go beyond a content management system. We compare both against your requirements during discovery.' },
       { question: 'Can you improve an existing website?', answer: 'Yes. We first inspect the code, hosting and integrations, then recommend improvements or a phased migration. Working functionality and useful content form part of that assessment.' },
       { question: 'How are cost and delivery dates decided?', answer: 'The scope, integrations, content readiness and review process determine the estimate. We agree deliverables and milestones in a proposal before development starts.' },
-    ], cases: [1, 2, 3, 6, 10], portfolioDomains: ['olhalazarieva.com'], related: ['wordpress-development', 'saas-development', 'ui-ux-design'],
+    ], cases: [1, 2, 11, 6, 10], portfolioDomains: ['olhalazarieva.com'], related: ['wordpress-development', 'saas-development', 'ui-ux-design'],
   },
   {
     slug: 'wordpress-development', capability: 'wordpress', title: 'WordPress Website Development',
@@ -174,7 +174,7 @@ export const servicePages: ServicePage[] = [
       { question: 'Can you design without developing the website?', answer: 'Yes. Design can be a defined engagement with an agreed set of screens, prototypes and handover materials, or part of a combined design and development project.' },
       { question: 'What if we already have a brand identity?', answer: 'We use your existing brand assets and guidelines as the starting point, then adapt them into an interface system that works across content and screen sizes.' },
       { question: 'How are revisions managed?', answer: 'The proposal sets the review stages and included revisions. We consolidate feedback at each stage and agree changes that introduce new scope before proceeding.' },
-    ], cases: [1, 2, 3, 9, 10], portfolioDomains: ['olhalazarieva.com'], related: ['web-development', 'wordpress-development', 'shopify-development'],
+    ], cases: [1, 2, 11, 9, 10], portfolioDomains: ['olhalazarieva.com'], related: ['web-development', 'wordpress-development', 'shopify-development'],
   },
 ];
 servicePages.push(...supportingServicePages);

@@ -65,30 +65,6 @@ export const caseStudies: CaseStudy[] = [
     scope: "Complete personal brand development and portfolio"
   },
   {
-    id: 3,
-    title: "KLMNKO Digital Agency",
-    subtitle: "High-End Web Design & Digital Marketing Platform",
-    category: "German Digital Agency",
-    image: "/proj/klmnko.webp",
-    link: "https://klmnko.de",
-    outcome: "340% increase in qualified German-speaking inquiries",
-    challenge: "Communicating complex integrated services (web design, brand strategy, e-commerce, SEO, performance marketing) clearly in German market, demonstrating 'synergetisches Marketing' approach combining organic and paid strategies, and establishing premium positioning while maintaining transparency.",
-    solution: "Developed comprehensive platform with clear service architecture, educational content on synergetic marketing methodology, transparent fixed pricing model (50% upfront), detailed FAQ, 'Alles aus einer Hand' value proposition, GDPR-compliant tracking, and maintenance program presentation.",
-    results: [
-      "Qualified German-speaking inquiries increased 340% in first 6 months",
-      "Built €420,000 new business pipeline with focus on premium projects",
-      "78% of website visitors actively engaged with service explanation content and educational materials",
-      "Premium project requests (€15K+ budgets) grew by 45% as positioning attracted quality-focused clients",
-      "Maintained exceptional 4.8/5 client satisfaction rating across all service lines",
-      "Achieved 89% client retention rate through comprehensive maintenance packages",
-      "Established as top Trier-region digital agency with 'synergetisches Marketing' becoming key differentiator",
-      "Average client lifetime value increased significantly through integrated service approach"
-    ],
-    technologies: ["German-optimized CMS", "GDPR Analytics", "Advanced Forms", "German Typography", "Performance Optimization"],
-    duration: "6-7 weeks",
-    scope: "Complete agency website with German market optimization"
-  },
-  {
     id: 4,
     title: "Alaro Craft Brewery",
     subtitle: "Sacramento's Most Awarded Brewery & Restaurant",

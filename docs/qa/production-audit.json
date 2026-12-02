@@ -1,8 +1,8 @@
 {
   "kind": "production HTML / metadata / local links (not browser rendering)",
-  "pages": 48,
-  "booking_links": 110,
-  "external_links": 74,
+  "pages": 47,
+  "booking_links": 107,
+  "external_links": 73,
   "issues": [],
   "editorial_warnings": [],
   "routes": [
@@ -28,7 +28,6 @@
     "/case-studies/good-looking-design",
     "/case-studies/kelvin-melgar-photography",
     "/case-studies/khanjee-canada",
-    "/case-studies/klmnko-digital-agency",
     "/case-studies/lingua-nova-institute",
     "/case-studies/reech-agency",
     "/case-studies/roberto-coin-jewelry",

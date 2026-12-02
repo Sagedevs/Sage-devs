@@ -174,13 +174,6 @@ export const portfolio = {
         image: '/proj/kelvin.webp'
       },
       {
-        name: 'KLMNKO',
-        url: 'klmnko.de',
-        desc: 'KLMNKO represents innovative web design and digital marketing services creating modern online experiences for European clients. The website features minimalist design principles with focus on usability and conversion optimization. Project case studies detail their design thinking process and problem-solving approaches. Service packages cater to businesses of different sizes while the resources section provides valuable digital marketing guides and tools.',
-        tech: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-        image: '/proj1/klmnko-removebg-preview.webp'
-      },
-      {
         name: 'Abhishek Jha',
         url: 'abhishekjha.me',
         desc: 'Abhishek Jha presents freelance design and development services building elegant websites and digital products for global clients. The portfolio showcases diverse projects across e-commerce, SaaS platforms, and creative agencies. Technical blog shares coding tutorials and design insights while the client testimonials build credibility. Project inquiry form collects detailed requirements to provide accurate proposals and timeline estimates for potential engagements.',
@@ -256,13 +249,6 @@ export const portfolio = {
         desc: '14 Islands demonstrates technology-driven creative agency capabilities pushing boundaries in web development and interactive experiences. Their technical expertise spans progressive web applications, real-time data visualization, and immersive 3D environments. The platform showcases experimental projects exploring new web technologies while maintaining robust, scalable architecture for enterprise clients. Development blog shares technical insights and open-source contributions to the web development community.',
         tech: ['React', 'Three.js', 'WebGL', 'Node.js'],
         image: '/proj1/14islands-removebg-preview (1).webp'
-      },
-      {
-        name: 'KLMNKO',
-        url: 'klmnko.de',
-        desc: 'KLMNKO leverages latest web technologies to create sophisticated digital solutions for clients across various industries. The website demonstrates responsive design principles and performance optimization techniques ensuring fast loading times across all devices. Technical portfolio highlights complex backend systems and database architectures while frontend implementations showcase modern JavaScript frameworks and CSS innovations. Code quality and maintainability remain central to their development philosophy.',
-        tech: ['HTML', 'CSS', 'JavaScript', 'Modern Frameworks'],
-        image: '/proj1/klmnko-removebg-preview.webp'
       },
       {
         name: 'Abhishek Jha',

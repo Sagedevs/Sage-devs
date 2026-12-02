@@ -204,13 +204,6 @@ const ProjectsSection = () => {
         image: '/proj/kelvin.webp'
       },
       { 
-        name: 'KLMNKO', 
-        url: 'klmnko.de', 
-        desc: 'KLMNKO represents innovative web design and digital marketing services creating modern online experiences for European clients. The website features minimalist design principles with focus on usability and conversion optimization. Project case studies detail their design thinking process and problem-solving approaches. Service packages cater to businesses of different sizes while the resources section provides valuable digital marketing guides and tools.', 
-        tech: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-        image: '/proj1/klmnko-removebg-preview.webp'
-      },
-      { 
         name: 'Abhishek Jha', 
         url: 'abhishekjha.me', 
         desc: 'Abhishek Jha presents freelance design and development services building elegant websites and digital products for global clients. The portfolio showcases diverse projects across e-commerce, SaaS platforms, and creative agencies. Technical blog shares coding tutorials and design insights while the client testimonials build credibility. Project inquiry form collects detailed requirements to provide accurate proposals and timeline estimates for potential engagements.', 
@@ -288,13 +281,6 @@ const ProjectsSection = () => {
         image: '/proj1/14islands-removebg-preview (1).webp'
       },
       { 
-        name: 'KLMNKO', 
-        url: 'klmnko.de', 
-        desc: 'KLMNKO leverages latest web technologies to create sophisticated digital solutions for clients across various industries. The website demonstrates responsive design principles and performance optimization techniques ensuring fast loading times across all devices. Technical portfolio highlights complex backend systems and database architectures while frontend implementations showcase modern JavaScript frameworks and CSS innovations. Code quality and maintainability remain central to their development philosophy.', 
-        tech: ['HTML', 'CSS', 'JavaScript', 'Modern Frameworks'],
-        image: '/proj1/klmnko-removebg-preview.webp'
-      },
-      { 
         name: 'Abhishek Jha', 
         url: 'abhishekjha.me', 
         desc: 'Abhishek Jha develops modern web applications and digital solutions using full-stack JavaScript technologies and cloud infrastructure. The platform showcases projects ranging from single-page applications to complex enterprise systems with scalable architecture. Technical writing section shares coding best practices and architecture patterns while open-source contributions demonstrate commitment to developer community. Client work emphasizes clean code, testing methodologies, and deployment automation.', 
@@ -347,6 +333,7 @@ const ProjectsSection = () => {
       }
     ],
     education: [
+      { name: 'Lingua Nova Institute', url: 'linguanovainstitute.com', desc: 'Online English, German, Japanese and Chinese courses, with program levels, instructor introductions, pricing and enrollment inquiries.', tech: ['WordPress', 'Elementor'], image: '/proj/lingua-nova-cover.webp' },
       { 
         name: 'Igor Vainshtein', 
         url: 'igorvainshtein.com', 

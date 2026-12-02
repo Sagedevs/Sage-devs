@@ -86,7 +86,7 @@ export const supportingServicePages: ServicePage[] = [
       {question:'Can you work with our existing logo?',answer:'Yes. A brand engagement can refine the surrounding typography, layout and digital presentation while preserving the supplied logo and its geometry.'},
       {question:'Does this include a complete rebrand?',answer:'Only when that is the agreed scope. Logo design, naming, strategy, guidelines and website design are distinct deliverables that are specified in the proposal.'},
       {question:'Which files will we receive?',answer:'The proposal lists the required formats and variations. We plan exports around intended use, such as scalable artwork for a logo and optimized assets for the website.'},
-    ],cases:[2,3,9,10],workLabel:'Identity in digital experiences',related:['ui-ux-design','web-development','digital-strategy'],
+    ],cases:[2,11,9,10],workLabel:'Identity in digital experiences',related:['ui-ux-design','web-development','digital-strategy'],
   },
   {
     slug:'digital-strategy',capability:'digital-strategy',title:'Digital Strategy & Product Planning',heading:'Digital strategy. A clearer way forward.',
@@ -108,6 +108,6 @@ export const supportingServicePages: ServicePage[] = [
       {question:'Can we commission discovery before a build?',answer:'Yes. Discovery can be a separate engagement with its own scope and deliverables. It can help your team decide whether and how to proceed with implementation.'},
       {question:'Will you recommend a complete rebuild?',answer:'Only if the assessment supports it. Improving an existing system, replacing a specific component or changing the content structure may be more appropriate.'},
       {question:'Can you guarantee more leads?',answer:'No. Enquiries depend on the offer, audience, traffic quality and ongoing marketing as well as the website. We can make conversion paths clearer and define useful measurements to evaluate the work.'},
-    ],cases:[3,6,8,10],workLabel:'Explore the businesses behind the work',related:['web-development','ui-ux-design','ecommerce-development'],
+    ],cases:[11,6,8,10],workLabel:'Explore the businesses behind the work',related:['web-development','ui-ux-design','ecommerce-development'],
   },
 ];
