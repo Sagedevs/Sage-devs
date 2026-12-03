@@ -1,56 +1,82 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { routeOwnsEntrance } from '@/lib/routeMotion';
 
 const revealSelector = [
   '[data-reveal]', '.section-heading-row', '.section-heading', '.section-topline', '.service-explorer',
   '.selected-project', '.editorial-row', '.project-story', '.engagement-paths > *',
-  '.contact-form-surface', '.faq-entry', '.portfolio-grid > article', '.article-grid > *',
+  '.contact-form-surface', '.faq-category-heading', '.portfolio-grid > article', '.article-grid > *',
   '.service-scope-grid > *', '.service-process > *', '.service-work > *',
   '.content-grid > *', '.process-grid > *', '.principles-layout > *',
-  '.home-faq-layout > *', '.testimonial-feature', '.cta-panel > *', '.cta-inner > *', '.work-grid > *',
-  '.careers-values > *', '.career-role', '.plan-grid > *', '.resource-grid > *',
+  '.home-faq-layout > *', '.testimonial-feature', '.cta-inner > *', '.work-grid > *',
+  '.career-values > *', '.career-job', '.career-process > *', '.plan-grid > *', '.resource-grid > *',
   '.shell.section > h2', '.founder-story-grid > *', '.contact-office > *',
 ].join(',');
+const introSelector = [
+  'h1', '.hero-reveal:not(h1)', '.identity-object', '.hero-capabilities',
+  '.opening-description', '.opening-actions', '.legal-summary', '.portfolio-contact-sheet',
+  '.service-blueprint', '.discipline-map', '.careers-studio-note', '.intro-glass',
+].join(',');
+const ease = 'cubic-bezier(.22,1,.36,1)';
 
 export default function SiteMotion({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = root.current;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!node || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    if (!node || !Element.prototype.animate) return;
     const animations = new Map<Element, Animation>();
-    // Only animate the outer target when nested selectors overlap.
+    const animate = (target: Element, frames: Keyframe[], delay: number, duration = 660) => {
+      const animation = target.animate(frames, { duration, delay, easing: ease, fill: 'backwards' });
+      animations.set(target, animation);
+      void animation.finished.then(() => animations.delete(target), () => animations.delete(target));
+    };
+    // Decide ONCE per committed page. A transient html attribute must never
+    // re-enable heading/hero animations after the native transition finishes.
+    const mode = media.matches || document.hidden || location.hash ? 'static'
+      : routeOwnsEntrance(pathname) ? 'snapshot' : 'entrance';
+    node.dataset.pageMotion = mode;
+    if (mode === 'entrance') {
+      const intros = Array.from(node.querySelectorAll<HTMLElement>(introSelector))
+        .filter(target => !target.parentElement?.closest(introSelector))
+        .filter(target => {
+          const rect = target.getBoundingClientRect();
+          return rect.top < window.innerHeight && rect.bottom > 0;
+        });
+      intros.forEach((target, index) => animate(target, [
+        { opacity: target.tagName === 'H1' ? 1 : .65, translate: '20px 0' },
+        { opacity: 1, translate: '0 0' },
+      ], Math.min(index * 35, 140), 640));
+    }
+
     const targets = Array.from(node.querySelectorAll<HTMLElement>(revealSelector))
       .filter(target => !target.parentElement?.closest(revealSelector));
-    const observer = new IntersectionObserver(entries => {
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       let stagger = 0;
       for (const entry of entries) if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
+        observer?.unobserve(entry.target);
         if (media.matches || document.hidden || entry.boundingClientRect.bottom <= 0) continue;
         const target = entry.target as HTMLElement;
-        // Focused controls must be immediately visible, including keyboard jumps.
         if (target.contains(document.activeElement)) continue;
-        const animation = target.animate([
-          { opacity: .35, translate: '0 22px' },
+        animate(target, [
+          { opacity: .4, translate: '0 26px' },
           { opacity: 1, translate: '0 0' },
-        ], { duration: 620, delay: Math.min(stagger++ * 55, 165), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-        animations.set(target, animation);
-        void animation.finished.then(() => animations.delete(target), () => animations.delete(target));
+        ], Math.min(stagger++ * 65, 195), 720);
       }
-    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-    // No waiting/hidden state: content remains readable before JS, without JS,
-    // after an observer error, and while searching the page or jumping to an ID.
+    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' }) : null;
+    // No waiting/hidden styles: content is always available without JavaScript,
+    // if the observer fails, and when searching or following an anchor.
     if (!media.matches) for (const target of targets) {
-      if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+      if (target.getBoundingClientRect().top >= window.innerHeight) observer?.observe(target);
     }
     const stop = () => {
       if (media.matches || document.hidden) {
         animations.forEach(animation => animation.cancel());
         animations.clear();
       }
-      if (media.matches) observer.disconnect();
+      if (media.matches) observer?.disconnect();
     };
     const focus = (event: FocusEvent) => {
       for (const [target, animation] of animations) if (event.target instanceof Node && target.contains(event.target)) animation.cancel();
@@ -59,7 +85,7 @@ export default function SiteMotion({ children }: { children: React.ReactNode }) 
     document.addEventListener('visibilitychange', stop);
     node.addEventListener('focusin', focus);
     return () => {
-      observer.disconnect(); animations.forEach(animation => animation.cancel());
+      observer?.disconnect(); animations.forEach(animation => animation.cancel());
       media.removeEventListener('change', stop);
       document.removeEventListener('visibilitychange', stop);
       node.removeEventListener('focusin', focus);

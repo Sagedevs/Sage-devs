@@ -1,26 +1,12 @@
-"use client";
 import { business } from '@/lib/business';
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
-import { gsap } from 'gsap';
 import Atmosphere from '@/components/site/Atmosphere';
 import { brand } from '@/lib/brand';
 
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      // The heading is never faded out: keep the first paint/LCP readable.
-      gsap.from('h1.hero-reveal', { y: 14, duration: .6, ease: 'power3.out' });
-      gsap.from('.hero-reveal:not(h1)', { y: 16, opacity: .6, duration: .65, stagger: .055, ease: 'power3.out' });
-      gsap.from('.identity-object', { rotate: -3, y: 20, opacity: .6, duration: .8, ease: 'power3.out' });
-    }, sectionRef);
-    return () => media.revert();
-  }, []);
-  return <section ref={sectionRef} className="premium-hero" aria-labelledby="hero-title">
+  return <section className="premium-hero" aria-labelledby="hero-title">
     <Atmosphere/>
     <div className="premium-shell hero-layout">
       <div className="hero-copy">

@@ -63,3 +63,28 @@ test('cold routes time out safely and rapid navigation cancels the previous snap
   assert.equal(h.document.documentElement.dataset.routeMotion, undefined);
   h.completeRouteMotion('/contact'); // Late commits are harmless.
 });
+
+test('a native transition owns the arriving page entrance until it finishes', async () => {
+  const h = harness();
+  assert.equal(h.routeOwnsEntrance('/about'), false);
+  h.startRouteMotion('/', '/about');
+  assert.equal(h.routeOwnsEntrance('/'), false, 'outgoing page must not be treated as a new entrance');
+  assert.equal(h.routeOwnsEntrance('/about'), true);
+  h.completeRouteMotion('/about');
+  assert.equal(h.routeOwnsEntrance('/about'), true, 'do not start an entrance while the snapshot is playing');
+  await h.calls[0].finished;
+  assert.equal(h.routeOwnsEntrance('/about'), false);
+});
+
+test('finishing a transition cannot reactivate CSS page-entrance animations', () => {
+  const postcss = require('postcss');
+  for (const file of ['src/app/motion.css', 'src/app/routes.css']) {
+    postcss.parse(fs.readFileSync(file, 'utf8')).walkRules(rule => {
+      if (rule.selector?.includes('.route-transition') || rule.selector?.includes('.route-opening h1')) {
+        for (const decl of rule.nodes || []) if (decl.prop === 'animation' || decl.prop === 'animation-name') {
+          assert.equal(decl.value.replace(/!important/g, '').trim(), 'none', `${file}: a second CSS entrance would replay after the snapshot`);
+        }
+      }
+    });
+  }
+});
