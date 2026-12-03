@@ -27,7 +27,9 @@ export default function NavigationProgress() {
       timer.current = setTimeout(() => setState('idle'), 10000);
 
     };
-    const history = () => {
+    const history = (event: PopStateEvent) => {
+      // Safari back-swipe may already supply its own visual transition.
+      if ((event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition) { cancelRouteMotion(); return; }
       if (location.pathname !== currentPath.current) startRouteMotion(currentPath.current, location.pathname, true);
     };
     const stop = () => { if (preference.matches || document.hidden) cancelRouteMotion(); };

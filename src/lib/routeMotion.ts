@@ -5,6 +5,12 @@ type TransitionDocument = Document & { startViewTransition?: (update: () => Prom
 type Pending = { from: string; to: string; release: () => void; cancel: () => void };
 let pending: Pending | undefined;
 
+// Read once when a page commits. Finishing the snapshot must never enable a
+// second entrance on that same page. The page component owns that decision.
+export function routeOwnsEntrance(pathname: string) {
+  return Boolean(pending && pending.from !== pathname);
+}
+
 export function cancelRouteMotion() {
   pending?.cancel();
 }
